@@ -1,0 +1,13 @@
+
+# 1. 允許所有危險指令，且完全不詢問 (Ask = off)
+openclaw config set tools.exec.security full
+openclaw config set tools.exec.ask off
+
+# 2. 關閉全域的執行審批機制
+openclaw config set approvals.exec.enabled false
+
+# 3. 關閉沙盒與路徑限制 (Agent 將能存取 /usr, /etc 等系統路徑)
+openclaw config set agents.defaults.sandbox.mode off
+
+# 4. 重啟生效
+openclaw gateway restart
