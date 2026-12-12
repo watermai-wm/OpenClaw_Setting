@@ -1,0 +1,18 @@
+# 1. 將 exec 工具鎖定為白名單模式，遭遇不在白名單的指令時觸發詢問 (HITL)
+openclaw config set tools.exec.security allowlist
+openclaw config set tools.exec.ask on-miss
+
+# 2. 開啟全域執行審批
+openclaw config set approvals.exec.enabled true
+
+# 3. 將危險指令加入黑名單 (Deny 優先級高於一切)
+openclaw config set tools.deny '["format", "net", "rm"]' --json
+
+# 4. 建立真正的白名單 (這會寫入 ~/.openclaw/exec-approvals.json)
+openclaw approvals allowlist add --gateway "/usr/bin/git"
+openclaw approvals allowlist add --gateway "/bin/ls"
+openclaw approvals allowlist add --gateway "/bin/echo"
+openclaw approvals allowlist add --gateway "/bin/dir"
+
+# 5. 重啟生效
+openclaw gateway restart
